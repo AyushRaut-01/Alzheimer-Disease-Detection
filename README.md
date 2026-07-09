@@ -1,40 +1,165 @@
------Alzheimers Disease Images Preprocessing Pipeline----
+# Alzheimer's Disease Detection Using Deep Learning
 
-Aim of this module is to convert the images from 3d into 2d images and greyscale.
-Also convert them from .nii images to .png images 
+A full-stack deep learning application for Alzheimer's disease detection from brain MRI scans. This project includes MRI preprocessing, model training, explainable AI (XAI), a REST API, and a modern web interface for image analysis.
 
-------Final Metadata------------
-A CSV file with combined information of all the csv present in various folders along with sliced image ids
+---
 
-------Uploading images in raw_data folder-----
- * Folder Structure:-
-    raw_data
-        ADNI1_ Complete 1.5Yr 3T
-            ADNI
-                002_S_0413
-                    ... .nii image
+## Overview
 
-            .csv file
-    
+Alzheimer's disease is a progressive neurological disorder that affects memory and cognitive abilities. Early diagnosis can significantly improve treatment planning and patient care.
 
-Sample folders are available in the raw_data folder
+This project leverages deep learning to analyze MRI brain scans and predict Alzheimer's disease while providing explainability using Grad-CAM, SHAP, and LIME to improve model transparency.
 
-----Steps to run:---------------
-1) cd ADNI_PRE
-2) pip install -r requirements.txt
-3) python run_pipeline.py
+---
 
-------Expected output-------------
-1) Image slices present in processed_data/slices
-2) Final CSV files in processed_data/final_metadata
+## Features
 
+* Brain MRI image classification
+* MRI preprocessing pipeline (`.nii` to grayscale `.png`)
+* Deep learning model training
+* Explainable AI using:
 
---------Expected Error/Challenges------------
+  * Grad-CAM
+  * SHAP
+  * LIME
+* REST API for predictions
+* React-based web interface
+* Automatic metadata generation
+* Visualization of prediction results
 
-1) If you have csv file opened somewhere it will not allow to run the program to run further
+---
 
-2) Too long file path
-    Windows allows only 279 characters at max, but we have file names exceeding that limit
-    
-    Possible solutions:-
-    1) Shorten the folder name ,ex- ADNI1_Complete 3Yr 3T ====> 3Yr 3T
+## Project Structure
+
+```text
+ADNI_pre/
+│
+├── src/                    # Preprocessing utilities
+├── scripts/                # Testing scripts
+├── model/                  # Deep learning models
+├── explainability/         # Grad-CAM, SHAP & LIME
+├── polished-create-main/   # React frontend
+├── api_server.py           # Prediction API
+├── train.py                # Model training
+├── run_pipeline.py         # MRI preprocessing
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/AyushRaut-01/Alzheimer-Disease-Detection.git
+cd Alzheimer-Disease-Detection
+```
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+If you want to run the React frontend:
+
+```bash
+cd polished-create-main
+npm install
+npm run dev
+```
+
+---
+
+## Usage
+
+### 1. Preprocess MRI Images
+
+```bash
+python run_pipeline.py
+```
+
+### 2. Train the Model
+
+```bash
+python train.py
+```
+
+### 3. Start the Prediction API
+
+```bash
+python api_server.py
+```
+
+### 4. Launch the Web Application
+
+```bash
+cd polished-create-main
+npm run dev
+```
+
+---
+
+## Dataset
+
+The MRI dataset is not included in this repository because of its large size.
+
+Download the ADNI dataset from its official source and place it inside the `raw_data/` directory before running the preprocessing pipeline.
+
+---
+
+## Explainable AI
+
+This project integrates multiple explainability techniques to help visualize model predictions:
+
+* Grad-CAM
+* SHAP
+* LIME
+
+These methods provide insight into which regions of the MRI influenced the model's prediction.
+
+---
+
+## Technologies Used
+
+### Backend
+
+* Python
+* TensorFlow/Keras
+* NumPy
+* Pandas
+* OpenCV
+* Scikit-learn
+
+### Frontend
+
+* React
+* TypeScript
+* Vite
+
+---
+
+## Documentation
+
+Additional documentation is available in the repository:
+
+* PROJECT_ARCHITECTURE.md
+* DATA_FLOW_DIAGRAMS.md
+* FUNCTIONS_REFERENCE.md
+* DEBUGGING_GUIDE.md
+* INTEGRATION_GUIDE.md
+
+---
+
+## Future Improvements
+
+* Improve model accuracy using advanced architectures
+* Deploy the application to the cloud
+* Add user authentication
+* Support additional MRI datasets
+* Implement a real-time prediction dashboard
+
+---
+
