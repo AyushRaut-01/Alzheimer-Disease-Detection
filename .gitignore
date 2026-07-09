@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environments
+venv/
+.venv/
+.venv-1/
+
+# Environment Variables
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+dataset/
+raw_data/
+processed_data/
+outputs/
+uploads/
+
+# Model Files
+*.h5
+*.keras
+*.pt
+*.pth
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
